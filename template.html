@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmoza Oxygen | أكسجين معلّب للرياضيين — الحجز المسبق مفتوح</title>
-<meta name="description" content="Ahmoza Oxygen — عبوات أكسجين نقي محمولة للرياضيين وروّاد الجيم في مصر. استشفاء أسرع وطاقة وتركيز أثناء وبعد التمرين. الحجز المسبق مفتوح الآن.">
+<title>Ahmoza Oxygen | أكسجين معلّب للرياضيين — اطلب دلوقتي</title>
+<meta name="description" content="Ahmoza Oxygen — عبوات أكسجين نقي محمولة للرياضيين وروّاد الجيم في مصر. استشفاء أسرع وطاقة وتركيز أثناء وبعد التمرين. اطلب دلوقتي — الدفع عند الاستلام أو تحويل محفظة.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230066ff'/%3E%3Cstop offset='1' stop-color='%2300d5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='bold' font-size='26' fill='white' text-anchor='middle'%3EO2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,11 @@ a{text-decoration:none;color:inherit}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 .btn-ghost:hover{background:rgba(255,255,255,.18)}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-section{padding:5.2rem 0;position:relative}
+section{padding:6rem 0;position:relative}
+::selection{background:#00cfff;color:#03182e}
 .sec-head{text-align:center;max-width:720px;margin:0 auto 3rem}
 .sec-head .tag{display:inline-block;background:rgba(0,207,255,.14);color:var(--aqua);border:1px solid rgba(0,207,255,.4);padding:.3rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem;margin-bottom:1rem}
-.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;color:#fff;margin-bottom:.7rem}
+.sec-head h2{font-size:clamp(1.8rem,4.2vw,2.6rem);font-weight:900;color:#fff;margin-bottom:.7rem}
 .sec-head p{color:#b9dcf2;font-size:1.05rem;line-height:1.9}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -49,6 +50,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(3,24,46,.82);backdrop-fi
 .nav-links{display:flex;gap:1.6rem;font-weight:700;color:#cfeaff}
 .nav-links a:hover{color:var(--aqua)}
 .nav .btn{padding:.6rem 1.4rem;font-size:.95rem}
+.lang-toggle{display:flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px;gap:2px}
+.lang-toggle button{border:0;background:transparent;color:#cfeaff;font-family:inherit;font-weight:800;font-size:.85rem;padding:.35rem .85rem;border-radius:999px;cursor:pointer;transition:.2s}
+.lang-toggle button.on{background:var(--grad);color:#fff}
 .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
 @media(max-width:860px){
   .nav-links{display:none;position:absolute;top:100%;right:0;left:0;background:var(--deep);flex-direction:column;padding:1.2rem 5%;gap:1rem;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -58,10 +62,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(3,24,46,.82);backdrop-fi
 }
 
 /* ===== Hero ===== */
-.hero{min-height:92vh;display:flex;align-items:center;padding:4.5rem 0 5.5rem;background:radial-gradient(1000px 500px at 85% -10%,rgba(0,140,255,.35),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(0,207,255,.18),transparent 60%),var(--grad-soft);overflow:hidden}
+.hero{min-height:92vh;display:flex;align-items:center;padding:4.5rem 0 5.5rem;background:radial-gradient(1000px 500px at 85% -10%,rgba(0,140,255,.42),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(0,207,255,.22),transparent 60%),radial-gradient(620px 320px at 50% 125%,rgba(0,102,255,.28),transparent 60%),var(--grad-soft);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:center}}
-.hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:900;line-height:1.35;color:#fff;margin-bottom:1.1rem}
+.hero h1{font-size:clamp(2.2rem,5.6vw,3.8rem);font-weight:900;line-height:1.35;color:#fff;margin-bottom:1.1rem;text-shadow:0 6px 30px rgba(0,60,140,.45)}
 .hero p.lead{font-size:clamp(1.05rem,2vw,1.25rem);line-height:2;color:#cfeaff;margin-bottom:2rem}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
 @media(max-width:900px){.hero-cta{justify-content:center}}
@@ -70,9 +74,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(3,24,46,.82);backdrop-fi
 .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:.45rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem;color:#eaf7ff;backdrop-filter:blur(6px)}
 .chip b{color:var(--aqua)}
 .hero-visual{position:relative}
-.hero-visual .frame{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.15);transform:rotate(-1.5deg)}
+.hero-visual .frame{border-radius:28px;overflow:hidden;box-shadow:var(--shadow),0 0 0 6px rgba(0,207,255,.14),0 34px 90px rgba(0,50,120,.55);border:1px solid rgba(255,255,255,.28);transform:rotate(-1.5deg)}
 .hero-visual .frame img{width:100%;height:100%;object-fit:cover}
-.float-card{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);border-radius:16px;padding:.7rem 1.1rem;font-weight:800;color:#fff;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+.float-card{position:absolute;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px);border-radius:16px;padding:.75rem 1.15rem;font-weight:800;color:#fff;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
 .float-card small{display:block;font-weight:600;color:#bfe9ff;font-size:.78rem}
 .fc1{top:6%;inset-inline-start:-4%}
 .fc2{bottom:8%;inset-inline-end:-3%;animation-delay:1.4s}
@@ -82,7 +86,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(3,24,46,.82);backdrop-fi
 @keyframes rise{to{transform:translateY(-110vh)}}
 
 /* ===== Stats ===== */
-.stats{background:linear-gradient(90deg,#0057d9,#00a8e8);padding:2.2rem 0}
+.stats{background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),linear-gradient(90deg,#0057d9,#00a8e8);padding:2.4rem 0}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center}
 @media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
 .stat .num{font-size:2rem;font-weight:900;color:#fff}
@@ -95,7 +99,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(3,24,46,.82);backdrop-fi
 @media(max-width:560px){.cards{grid-template-columns:1fr}}
 .card{background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:2rem 1.6rem;transition:.3s}
 .card:hover{transform:translateY(-8px);border-color:rgba(0,207,255,.5);box-shadow:var(--shadow)}
-.card .icon{width:64px;height:64px;border-radius:18px;background:var(--grad);display:grid;place-items:center;margin-bottom:1.2rem;box-shadow:0 10px 24px rgba(0,140,255,.4)}
+.card .icon{width:64px;height:64px;border-radius:18px;background:var(--grad);display:grid;place-items:center;margin-bottom:1.2rem;box-shadow:0 10px 24px rgba(0,140,255,.4),0 0 0 5px rgba(0,207,255,.12)}
 .card .icon svg{width:32px;height:32px;fill:#fff}
 .card h3{color:#fff;font-size:1.2rem;font-weight:800;margin-bottom:.6rem}
 .card p{color:#b9dcf2;line-height:1.9;font-size:.98rem}
@@ -117,7 +121,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(3,24,46,.82);backdrop-fi
 @media(max-width:760px){.prod-grid{grid-template-columns:1fr}}
 .prod{background:linear-gradient(180deg,#0a3560,#051f3a);border:1px solid rgba(255,255,255,.12);border-radius:26px;overflow:hidden;transition:.3s;position:relative}
 .prod:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:rgba(0,207,255,.5)}
-.prod .pimg{height:340px;overflow:hidden}
+.prod::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad);z-index:3}
+.prod .pimg{height:340px;overflow:hidden;position:relative}
+.prod .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(3,24,46,.55));pointer-events:none}
 .prod .pimg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .prod .soon{position:absolute;top:16px;inset-inline-start:16px;background:var(--grad);color:#fff;font-weight:800;padding:.4rem 1rem;border-radius:999px;font-size:.88rem;box-shadow:0 10px 22px rgba(0,140,255,.45);z-index:2}
 .prod .pbody{padding:1.8rem}
@@ -126,6 +132,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(3,24,46,.82);backdrop-fi
 .prod ul{list-style:none;display:grid;gap:.55rem;margin-bottom:1.4rem;color:#cfeaff;font-weight:600}
 .prod ul li::before{content:"•";color:var(--cyan);font-weight:900;margin-inline-end:.5rem}
 .price-note{background:rgba(0,207,255,.1);border:1px dashed rgba(0,207,255,.5);border-radius:14px;padding:.8rem 1rem;text-align:center;font-weight:800;color:#eaf7ff;margin-bottom:1.3rem}
+.price{font-size:2.5rem;font-weight:900;text-align:center;margin-bottom:.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.01em}
 .prod .btn{width:100%;justify-content:center}
 
 /* ===== How to use ===== */
@@ -147,7 +154,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(3,24,46,.82);backdrop-fi
 
 /* ===== Order form ===== */
 .order{background:var(--navy)}
-.form-wrap{max-width:680px;margin:0 auto;background:linear-gradient(170deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:2.4rem;box-shadow:var(--shadow)}
+.form-wrap{max-width:680px;margin:0 auto;background:linear-gradient(170deg,rgba(0,140,255,.14),rgba(255,255,255,.03));border:1px solid rgba(0,207,255,.35);border-radius:26px;padding:2.4rem;box-shadow:var(--shadow)}
 .form-wrap h2{text-align:center;color:#fff;font-weight:900;font-size:1.7rem;margin-bottom:.5rem}
 .form-wrap .sub{text-align:center;color:#b9dcf2;margin-bottom:2rem;line-height:1.9}
 .fgroup{margin-bottom:1.2rem}
@@ -184,7 +191,7 @@ footer a:hover{color:var(--aqua)}
 </head>
 <body>
 
-<div class="ribbon">🎉 الحجز المسبق مفتوح الآن — احجز عبوتك من غير أي دفع مقدم، وهنكلمك أول ما المنتج يتوفر</div>
+<div class="ribbon" data-i18n="ribbon">🎉 الموقع مفتوح للطلبات دلوقتي — الدفع عند الاستلام أو تحويل محفظة</div>
 
 <header>
   <div class="container nav">
@@ -193,12 +200,16 @@ footer a:hover{color:var(--aqua)}
       <span>Ahmoza Oxygen<small>PURE OXYGEN · EGYPT</small></span>
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="#benefits">الفوائد</a>
-      <a href="#products">المنتجات</a>
-      <a href="#how">طريقة الاستخدام</a>
-      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#benefits" data-i18n="navBenefits">الفوائد</a>
+      <a href="#products" data-i18n="navProducts">المنتجات</a>
+      <a href="#how" data-i18n="navHow">طريقة الاستخدام</a>
+      <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
     </nav>
-    <a class="btn btn-primary" href="#order">احجز دلوقتي</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="langBtnAr" class="on">عربي</button>
+      <button type="button" id="langBtnEn">EN</button>
+    </div>
+    <a class="btn btn-primary" href="#order" data-i18n="navOrder">اطلب دلوقتي</a>
     <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
   </div>
 </header>
@@ -208,22 +219,22 @@ footer a:hover{color:var(--aqua)}
   <div class="bubbles" id="bubbles"></div>
   <div class="container hero-grid">
     <div>
-      <h1>اتنفّس صح…<br><span class="grad-text">وكمّل تمرينك بقوة</span> 💪</h1>
-      <p class="lead">Ahmoza Oxygen عبوات أكسجين نقي محمولة معمولة مخصوص للرياضيين وروّاد الجيم: شفطات سريعة أثناء وبعد التمرين تساعدك على الاستشفاء أسرع، وترجعلك طاقتك وتركيزك… من غير ما توقف تمرينك.</p>
+      <h1 data-i18n="heroTitle">اتنفّس صح…<br><span class="grad-text">وكمّل تمرينك بقوة</span> 💪</h1>
+      <p class="lead" data-i18n="heroLead">Ahmoza Oxygen عبوات أكسجين نقي محمولة معمولة مخصوص للرياضيين وروّاد الجيم: شفطات سريعة أثناء وبعد التمرين تساعدك على الاستشفاء أسرع، وترجعلك طاقتك وتركيزك… من غير ما توقف تمرينك.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#order">احجز عبوتك مسبقًا ←</a>
-        <a class="btn btn-ghost" href="#products">شوف المنتجات</a>
+        <a class="btn btn-primary" href="#order" data-i18n="heroCta1">اطلب عبوتك دلوقتي ←</a>
+        <a class="btn btn-ghost" href="#products" data-i18n="heroCta2">شوف المنتجات</a>
       </div>
       <div class="hero-badges">
-        <span class="chip">🇪🇬 إطلاق قريب في <b>مصر</b></span>
-        <span class="chip">🎈 خفيفة وتتاخد في <b>أي مكان</b></span>
-        <span class="chip">✅ الحجز <b>بدون دفع</b> مقدم</span>
+        <span class="chip" data-i18n="chip1">🇪🇬 متاح دلوقتي في <b>مصر</b></span>
+        <span class="chip" data-i18n="chip2">🎈 خفيفة وتتاخد في <b>أي مكان</b></span>
+        <span class="chip" data-i18n="chip3">✅ الدفع <b>عند الاستلام</b></span>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="frame"><img src="assets/hero.webp" alt="عبوة Ahmoza Oxygen في الجيم"></div>
-      <div class="float-card fc1">+200 شفطة<small>في العبوة الكبيرة 10 لتر</small></div>
-      <div class="float-card fc2">ماسك مدمج<small>جاهزة للاستخدام فورًا</small></div>
+      <div class="frame"><img src="assets/hero.webp" alt="عبوة Ahmoza Oxygen في الجيم" data-i18n-alt="altHero"></div>
+      <div class="float-card fc1" data-i18n="fc1">+200 شفطة<small>في العبوة الكبيرة 10 لتر</small></div>
+      <div class="float-card fc2" data-i18n="fc2">ماسك مدمج<small>جاهزة للاستخدام فورًا</small></div>
     </div>
   </div>
 </section>
@@ -231,10 +242,10 @@ footer a:hover{color:var(--aqua)}
 <!-- ===== STATS ===== -->
 <div class="stats">
   <div class="container stats-grid">
-    <div class="stat"><div class="num">2</div><div class="lbl">حجمين: 5 و 10 لتر</div></div>
-    <div class="stat"><div class="num">+200</div><div class="lbl">شفطة في عبوة 10 لتر</div></div>
-    <div class="stat"><div class="num">+100</div><div class="lbl">شفطة في عبوة 5 لتر</div></div>
-    <div class="stat"><div class="num">0</div><div class="lbl">سكر · كافيين · سعرات</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl" data-i18n="stat1">حجمين: 5 و 10 لتر</div></div>
+    <div class="stat"><div class="num">+200</div><div class="lbl" data-i18n="stat2">شفطة في عبوة 10 لتر</div></div>
+    <div class="stat"><div class="num">+100</div><div class="lbl" data-i18n="stat3">شفطة في عبوة 5 لتر</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl" data-i18n="stat4">سكر · كافيين · سعرات</div></div>
   </div>
 </div>
 
@@ -242,30 +253,30 @@ footer a:hover{color:var(--aqua)}
 <section class="benefits" id="benefits">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="tag">ليه Ahmoza Oxygen؟</span>
-      <h2>نَفَس واحد… فرق كبير في <span class="grad-text">تمرينك</span></h2>
-      <p>الأكسجين هو وقود عضلاتك. وكل ما التمرين شدّ، جسمك احتاج أكسجين أكتر. Ahmoza بيوصّلك دفعة أكسجين نقي في ثواني، في عز التمرين أو بعده على طول.</p>
+      <span class="tag" data-i18n="benTag">ليه Ahmoza Oxygen؟</span>
+      <h2 data-i18n="benTitle">نَفَس واحد… فرق كبير في <span class="grad-text">تمرينك</span></h2>
+      <p data-i18n="benIntro">الأكسجين هو وقود عضلاتك. وكل ما التمرين شدّ، جسمك احتاج أكسجين أكتر. Ahmoza بيوصّلك دفعة أكسجين نقي في ثواني، في عز التمرين أو بعده على طول.</p>
     </div>
     <div class="cards">
       <div class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V19a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-4.3A7 7 0 0 0 12 2zM9 2.8A9 9 0 0 1 3.6 7H6a5 5 0 0 1 3-4.2zm6 0A5 5 0 0 1 18 7h2.4A9 9 0 0 0 15 2.8z"/></svg></div>
-        <h3>استشفاء أسرع</h3>
-        <p>بعد التمرين الشديد عضلاتك بتكون عطشانة أكسجين. شفطات سريعة بعد التمرين بتساعد جسمك يرجع لطبيعته أسرع وتقلل إحساس الإجهاد.</p>
+        <h3 data-i18n="ben1t">استشفاء أسرع</h3>
+        <p data-i18n="ben1p">بعد التمرين الشديد عضلاتك بتكون عطشانة أكسجين. شفطات سريعة بعد التمرين بتساعد جسمك يرجع لطبيعته أسرع وتقلل إحساس الإجهاد.</p>
       </div>
       <div class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z"/></svg></div>
-        <h3>طاقة ونشاط فوري</h3>
-        <p>دفعة أكسجين نقي بين الجولات أو قبل التمرين بتديك إحساس بالانتعاش والنشاط، من غير كافيين ولا سكر ولا منبهات.</p>
+        <h3 data-i18n="ben2t">طاقة ونشاط فوري</h3>
+        <p data-i18n="ben2p">دفعة أكسجين نقي بين الجولات أو قبل التمرين بتديك إحساس بالانتعاش والنشاط، من غير كافيين ولا سكر ولا منبهات.</p>
       </div>
       <div class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
-        <h3>تركيز أعلى</h3>
-        <p>مخك بيستهلك جزء كبير من أكسجين جسمك. تنفس أعمق يعني حضور ذهني وتركيز أفضل في كل عدة وكل جولة.</p>
+        <h3 data-i18n="ben3t">تركيز أعلى</h3>
+        <p data-i18n="ben3p">مخك بيستهلك جزء كبير من أكسجين جسمك. تنفس أعمق يعني حضور ذهني وتركيز أفضل في كل عدة وكل جولة.</p>
       </div>
       <div class="card reveal">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M20.6 3.4a6 6 0 0 0-7.9 2L4 14.1V20h5.9l8.7-8.7a6 6 0 0 0 2-7.9zM6.5 17.5l-.6-.6 7.2-7.2 2.6 2.6-7.2 7.2-.6-.6-1.4-1.4zM18 9l-1.4-1.4a2.5 2.5 0 0 1 3.5-3.5A2.5 2.5 0 0 1 18 9z" transform="scale(0.95)"/></svg></div>
-        <h3>خفيفة وفي جيبك</h3>
-        <p>عبوة ألومنيوم خفيفة بماسك مدمج، تتحط في شنطة الجيم أو العربية وتتاخد معاك في أي تمرينة أو خروجة رياضية.</p>
+        <h3 data-i18n="ben4t">خفيفة وفي جيبك</h3>
+        <p data-i18n="ben4p">عبوة ألومنيوم خفيفة بماسك مدمج، تتحط في شنطة الجيم أو العربية وتتاخد معاك في أي تمرينة أو خروجة رياضية.</p>
       </div>
     </div>
   </div>
@@ -274,15 +285,15 @@ footer a:hover{color:var(--aqua)}
 <!-- ===== LIFESTYLE ===== -->
 <section class="lifestyle">
   <div class="container life-grid">
-    <div class="life-img reveal"><img src="assets/athlete.webp" alt="رياضي يستخدم Ahmoza Oxygen بعد التمرين"></div>
+    <div class="life-img reveal"><img src="assets/athlete.webp" alt="رياضي يستخدم Ahmoza Oxygen بعد التمرين" data-i18n-alt="altAthlete"></div>
     <div class="life-txt reveal">
-      <h2>اتعمل عشان اللي <span class="grad-text">بيتمرن بجد</span></h2>
-      <p>سواء بتلعب حديد، كروس فيت، جري، أو أي رياضة بتقطع النَفَس… Ahmoza Oxygen هيكون صاحبك اللي بيرجعلك نَفَسك بين الجولات وبعد التمرينة.</p>
+      <h2 data-i18n="lifeTitle">اتعمل عشان اللي <span class="grad-text">بيتمرن بجد</span></h2>
+      <p data-i18n="lifeP">سواء بتلعب حديد، كروس فيت، جري، أو أي رياضة بتقطع النَفَس… Ahmoza Oxygen هيكون صاحبك اللي بيرجعلك نَفَسك بين الجولات وبعد التمرينة.</p>
       <ul class="checks">
-        <li>ماسك مدمج في العبوة — افتح واستخدم على طول</li>
-        <li>من غير وصفة طبية — منتج رياضي ترفيهي</li>
-        <li>من غير سكر أو كافيين أو أي منبهات</li>
-        <li>مناسبة للجيم والسفر والأماكن العالية</li>
+        <li data-i18n="check1">ماسك مدمج في العبوة — افتح واستخدم على طول</li>
+        <li data-i18n="check2">من غير وصفة طبية — منتج رياضي ترفيهي</li>
+        <li data-i18n="check3">من غير سكر أو كافيين أو أي منبهات</li>
+        <li data-i18n="check4">مناسبة للجيم والسفر والأماكن العالية</li>
       </ul>
     </div>
   </div>
@@ -292,41 +303,41 @@ footer a:hover{color:var(--aqua)}
 <section class="products" id="products">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="tag">المنتجات</span>
-      <h2>اختار الحجم اللي <span class="grad-text">يناسب تمرينك</span></h2>
-      <p>المنتج لسه في مرحلة الإطلاق — الأسعار النهائية هتتعلن قريب، والحاجزين مسبقًا ليهم الأولوية وأفضل سعر عند الإطلاق.</p>
+      <span class="tag" data-i18n="prodTag">المنتجات</span>
+      <h2 data-i18n="prodTitle">اختار الحجم اللي <span class="grad-text">يناسب تمرينك</span></h2>
+      <p data-i18n="prodIntro">الأسعار الرسمية: عبوة 5 لتر بـ 1,399 جنيه، وعبوة 10 لتر بـ 1,999 جنيه. اطلب دلوقتي — الدفع عند الاستلام أو تحويل محفظة، والشحن لكل المحافظات.</p>
     </div>
     <div class="prod-grid">
       <article class="prod reveal">
-        <span class="soon">قريبًا — الحجز المسبق مفتوح</span>
-        <div class="pimg"><img src="assets/can-5l.webp" alt="عبوة Ahmoza Oxygen حجم 5 لتر"></div>
+        <div class="pimg"><img src="assets/can-5l.webp" alt="عبوة Ahmoza Oxygen حجم 5 لتر" data-i18n-alt="alt5"></div>
         <div class="pbody">
           <h3>Ahmoza Oxygen 5L</h3>
-          <div class="psub">العبوة العملية — 5 لتر</div>
+          <div class="psub" data-i18n="p5sub">العبوة العملية — 5 لتر</div>
           <ul>
-            <li>حتى 100 شفطة أكسجين نقي</li>
-            <li>ماسك استنشاق مدمج جاهز للاستخدام</li>
-            <li>خفيفة ومثالية لشنطة الجيم اليومية</li>
-            <li>مناسبة للتجربة الأولى والاستخدام الشخصي</li>
+            <li data-i18n="p5f1">حتى 100 شفطة أكسجين نقي</li>
+            <li data-i18n="featMask">ماسك استنشاق مدمج جاهز للاستخدام</li>
+            <li data-i18n="p5f3">خفيفة ومثالية لشنطة الجيم اليومية</li>
+            <li data-i18n="p5f4">مناسبة للتجربة الأولى والاستخدام الشخصي</li>
           </ul>
-          <div class="price-note">السعر يُعلن عند الإطلاق — احجز مكانك من دلوقتي</div>
-          <button class="btn btn-primary" data-product="عبوة Ahmoza Oxygen — 5 لتر">احجز مسبقًا</button>
+          <div class="price" data-i18n="p5price">1,399 جنيه</div>
+          <div class="price-note" data-i18n="p5note">الدفع عند الاستلام أو تحويل محفظة</div>
+          <button class="btn btn-primary" data-product="p5" data-i18n="orderBtn">اطلب دلوقتي</button>
         </div>
       </article>
       <article class="prod reveal">
-        <span class="soon">قريبًا — الحجز المسبق مفتوح</span>
-        <div class="pimg"><img src="assets/can-10l.webp" alt="عبوة Ahmoza Oxygen حجم 10 لتر"></div>
+        <div class="pimg"><img src="assets/can-10l.webp" alt="عبوة Ahmoza Oxygen حجم 10 لتر" data-i18n-alt="alt10"></div>
         <div class="pbody">
           <h3>Ahmoza Oxygen 10L</h3>
-          <div class="psub">العبوة الكبيرة — 10 لتر · الأكثر قيمة</div>
+          <div class="psub" data-i18n="p10sub">العبوة الكبيرة — 10 لتر · الأكثر قيمة</div>
           <ul>
-            <li>حتى 200 شفطة أكسجين نقي</li>
-            <li>ماسك استنشاق مدمج جاهز للاستخدام</li>
-            <li>تكفيك فترة أطول — للتمرينات الشديدة والمكثفة</li>
-            <li>أفضل اختيار للرياضيين المنتظمين والمدربين</li>
+            <li data-i18n="p10f1">حتى 200 شفطة أكسجين نقي</li>
+            <li data-i18n="featMask">ماسك استنشاق مدمج جاهز للاستخدام</li>
+            <li data-i18n="p10f3">تكفيك فترة أطول — للتمرينات الشديدة والمكثفة</li>
+            <li data-i18n="p10f4">أفضل اختيار للرياضيين المنتظمين والمدربين</li>
           </ul>
-          <div class="price-note">السعر يُعلن عند الإطلاق — احجز مكانك من دلوقتي</div>
-          <button class="btn btn-primary" data-product="عبوة Ahmoza Oxygen — 10 لتر">احجز مسبقًا</button>
+          <div class="price" data-i18n="p10price">1,999 جنيه</div>
+          <div class="price-note" data-i18n="p10note">أقل من نصف سعر المنافس في مصر — المنافس المستورد بيتباع بـ 4,840 جنيه</div>
+          <button class="btn btn-primary" data-product="p10" data-i18n="orderBtn">اطلب دلوقتي</button>
         </div>
       </article>
     </div>
@@ -337,14 +348,14 @@ footer a:hover{color:var(--aqua)}
 <section class="how" id="how">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="tag">طريقة الاستخدام</span>
-      <h2>أربع خطوات… <span class="grad-text">في ثواني</span></h2>
+      <span class="tag" data-i18n="howTag">طريقة الاستخدام</span>
+      <h2 data-i18n="howTitle">أربع خطوات… <span class="grad-text">في ثواني</span></h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><div class="n">1</div><h3>افتح الغطاء</h3><p>شيل غطاء الأمان وحضّر الماسك المدمج في أعلى العبوة.</p></div>
-      <div class="step reveal"><div class="n">2</div><h3>حط الماسك</h3><p>قرّب الماسك من الأنف والفم بحيث يغطيهم بشكل مريح.</p></div>
-      <div class="step reveal"><div class="n">3</div><h3>دوس واستنشق</h3><p>دوس على الزرار واستنشق بعمق لمدة ثانية أو اتنين في كل شفطة.</p></div>
-      <div class="step reveal"><div class="n">4</div><h3>كرر حسب الحاجة</h3><p>خد من 3 لـ 5 شفطات بين الجولات أو بعد التمرين، وكرر وقت ما تحتاج.</p></div>
+      <div class="step reveal"><div class="n">1</div><h3 data-i18n="step1t">افتح الغطاء</h3><p data-i18n="step1p">شيل غطاء الأمان وحضّر الماسك المدمج في أعلى العبوة.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3 data-i18n="step2t">حط الماسك</h3><p data-i18n="step2p">قرّب الماسك من الأنف والفم بحيث يغطيهم بشكل مريح.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3 data-i18n="step3t">دوس واستنشق</h3><p data-i18n="step3p">دوس على الزرار واستنشق بعمق لمدة ثانية أو اتنين في كل شفطة.</p></div>
+      <div class="step reveal"><div class="n">4</div><h3 data-i18n="step4t">كرر حسب الحاجة</h3><p data-i18n="step4p">خد من 3 لـ 5 شفطات بين الجولات أو بعد التمرين، وكرر وقت ما تحتاج.</p></div>
     </div>
   </div>
 </section>
@@ -352,9 +363,9 @@ footer a:hover{color:var(--aqua)}
 <!-- ===== PAYMENT BAND ===== -->
 <div class="payband">
   <div class="container reveal">
-    <h2>الدفع عند الاستلام… وراحتك أولًا 🤝</h2>
-    <p>الدفع عند الاستلام، أو تحويل محفظة على <bdi dir="ltr">01554226944</bdi> — وقريبًا الدفع بالكارت والمحافظ أونلاين.</p>
-    <div class="pay-icons"><span>💵 الدفع عند الاستلام</span><span>📱 تحويل محفظة: <bdi dir="ltr">01554226944</bdi></span><span>💳 كارت بنكي — قريبًا</span><span>🚚 شحن لكل المحافظات</span></div>
+    <h2 data-i18n="payTitle">الدفع عند الاستلام… وراحتك أولًا 🤝</h2>
+    <p data-i18n="payP">الدفع عند الاستلام، أو تحويل محفظة على <bdi dir="ltr">01554226944</bdi> — والدفع بالكارت أونلاين بيتم تفعيله حاليًا.</p>
+    <div class="pay-icons"><span data-i18n="payI1">💵 الدفع عند الاستلام</span><span data-i18n="payI2">📱 تحويل محفظة: <bdi dir="ltr">01554226944</bdi></span><span data-i18n="payI3">💳 الدفع بالكارت أونلاين — بيتم تفعيله حاليًا</span><span data-i18n="payI4">🚚 شحن لكل المحافظات</span></div>
   </div>
 </div>
 
@@ -362,36 +373,36 @@ footer a:hover{color:var(--aqua)}
 <section class="order" id="order">
   <div class="container">
     <div class="form-wrap reveal">
-      <h2>📋 احجز عبوتك مسبقًا</h2>
-      <p class="sub">سيب بياناتك وهنكلمك أول ما المنتج يتوفر — الحجز بدون أي دفع، وطلبك هيوصلنا على واتساب فورًا.</p>
+      <h2 data-i18n="orderTitle">📋 اطلب عبوتك</h2>
+      <p class="sub" data-i18n="orderSub">سيب بياناتك وهنأكد طلبك معاك على واتساب — الدفع عند الاستلام أو تحويل محفظة، وطلبك هيوصلنا فورًا.</p>
       <form id="orderForm">
         <div class="fgroup">
-          <label for="fName">الاسم بالكامل *</label>
-          <input id="fName" type="text" required placeholder="مثال: أحمد محمد">
+          <label for="fName" data-i18n="lblName">الاسم بالكامل *</label>
+          <input id="fName" type="text" required placeholder="مثال: أحمد محمد" data-i18n-ph="phName">
         </div>
         <div class="fgroup">
-          <label for="fPhone">رقم الموبايل (واتساب) *</label>
+          <label for="fPhone" data-i18n="lblPhone">رقم الموبايل (واتساب) *</label>
           <input id="fPhone" type="tel" required placeholder="01xxxxxxxxx" inputmode="tel">
         </div>
         <div class="frow">
           <div class="fgroup">
-            <label for="fProduct">المنتج *</label>
+            <label for="fProduct" data-i18n="lblProduct">المنتج *</label>
             <select id="fProduct" required>
-              <option value="عبوة Ahmoza Oxygen — 5 لتر">عبوة 5 لتر (حتى 100 شفطة)</option>
-              <option value="عبوة Ahmoza Oxygen — 10 لتر">عبوة 10 لتر (حتى 200 شفطة)</option>
+              <option value="عبوة Ahmoza Oxygen — 5 لتر" data-prod="p5" data-i18n="opt5">عبوة 5 لتر (حتى 100 شفطة) — 1,399 جنيه</option>
+              <option value="عبوة Ahmoza Oxygen — 10 لتر" data-prod="p10" data-i18n="opt10">عبوة 10 لتر (حتى 200 شفطة) — 1,999 جنيه</option>
             </select>
           </div>
           <div class="fgroup">
-            <label for="fQty">الكمية *</label>
+            <label for="fQty" data-i18n="lblQty">الكمية *</label>
             <input id="fQty" type="number" min="1" max="100" value="1" required>
           </div>
         </div>
         <div class="fgroup">
-          <label for="fNotes">المحافظة / ملاحظات (اختياري)</label>
-          <textarea id="fNotes" rows="2" placeholder="مثال: القاهرة — مدينة نصر"></textarea>
+          <label for="fNotes" data-i18n="lblNotes">المحافظة / ملاحظات (اختياري)</label>
+          <textarea id="fNotes" rows="2" placeholder="مثال: القاهرة — مدينة نصر" data-i18n-ph="phNotes"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">تأكيد الحجز عبر واتساب 💬</button>
-        <p class="form-note">بالضغط على تأكيد هيتفتح واتساب وطلبك جاهز للإرسال. الحجز المسبق لا يتطلب أي دفع الآن.</p>
+        <button type="submit" class="btn btn-primary" data-i18n="submitBtn">تأكيد الطلب عبر واتساب 💬</button>
+        <p class="form-note" data-i18n="formNote">بالضغط على تأكيد الطلب هيتفتح واتساب وطلبك جاهز للإرسال — والدفع عند الاستلام أو تحويل محفظة.</p>
       </form>
     </div>
   </div>
@@ -401,33 +412,33 @@ footer a:hover{color:var(--aqua)}
 <section class="faq" id="faq">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="tag">الأسئلة الشائعة</span>
-      <h2>كل اللي محتاج <span class="grad-text">تعرفه</span></h2>
+      <span class="tag" data-i18n="faqTag">الأسئلة الشائعة</span>
+      <h2 data-i18n="faqTitle">كل اللي محتاج <span class="grad-text">تعرفه</span></h2>
     </div>
     <div class="faq-list">
       <div class="faq-item reveal">
-        <button class="faq-q">إيه هو الأكسجين المعلّب بالظبط؟<span class="arr">▾</span></button>
-        <div class="faq-a"><p>عبوة ألومنيوم خفيفة فيها أكسجين نقي مضغوط، بماسك استنشاق مدمج. بتديك شفطات سريعة من الأكسجين وقت ما تحتاجها — أثناء التمرين أو بعده — وهي فكرة منتشرة عالميًا بين الرياضيين ومتسلقي الجبال.</p></div>
+        <button class="faq-q"><span data-i18n="q1">إيه هو الأكسجين المعلّب بالظبط؟</span><span class="arr">▾</span></button>
+        <div class="faq-a"><p data-i18n="a1">عبوة ألومنيوم خفيفة فيها أكسجين نقي مضغوط، بماسك استنشاق مدمج. بتديك شفطات سريعة من الأكسجين وقت ما تحتاجها — أثناء التمرين أو بعده — وهي فكرة منتشرة عالميًا بين الرياضيين ومتسلقي الجبال.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">هل المنتج ده دواء أو بديل عن الأكسجين الطبي؟<span class="arr">▾</span></button>
-        <div class="faq-a"><p>لأ، بشكل قاطع: Ahmoza Oxygen منتج ترفيهي رياضي — ليس دواءً وليس بديلًا عن الأكسجين الطبي، ومش مخصص لعلاج أي حالة مرضية. لو عندك مشكلة صحية أو تنفسية، استشير دكتورك وخليك على علاجك الموصوف.</p></div>
+        <button class="faq-q"><span data-i18n="q2">هل المنتج ده دواء أو بديل عن الأكسجين الطبي؟</span><span class="arr">▾</span></button>
+        <div class="faq-a"><p data-i18n="a2">لأ، بشكل قاطع: Ahmoza Oxygen منتج ترفيهي رياضي — ليس دواءً وليس بديلًا عن الأكسجين الطبي، ومش مخصص لعلاج أي حالة مرضية. لو عندك مشكلة صحية أو تنفسية، استشير دكتورك وخليك على علاجك الموصوف.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">العبوة بتكفي قد إيه؟<span class="arr">▾</span></button>
-        <div class="faq-a"><p>عبوة 5 لتر بتدي حتى 100 شفطة، وعبوة 10 لتر حتى 200 شفطة (الشفطة من ثانية لاتنين). العدد الفعلي بيختلف حسب طريقة استخدامك وعدد الشفطات في كل مرة.</p></div>
+        <button class="faq-q"><span data-i18n="q3">العبوة بتكفي قد إيه؟</span><span class="arr">▾</span></button>
+        <div class="faq-a"><p data-i18n="a3">عبوة 5 لتر بتدي حتى 100 شفطة، وعبوة 10 لتر حتى 200 شفطة (الشفطة من ثانية لاتنين). العدد الفعلي بيختلف حسب طريقة استخدامك وعدد الشفطات في كل مرة.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">أستخدمه إمتى بالظبط؟<span class="arr">▾</span></button>
-        <div class="faq-a"><p>قبل التمرين لدفعة نشاط، بين الجولات لما النَفَس يقطع، وبعد التمرين للمساعدة على الاستشفاء. وكمان مفيد في السفر والأماكن العالية والأيام اللي فيها إجهاد عام.</p></div>
+        <button class="faq-q"><span data-i18n="q4">أستخدمه إمتى بالظبط؟</span><span class="arr">▾</span></button>
+        <div class="faq-a"><p data-i18n="a4">قبل التمرين لدفعة نشاط، بين الجولات لما النَفَس يقطع، وبعد التمرين للمساعدة على الاستشفاء. وكمان مفيد في السفر والأماكن العالية والأيام اللي فيها إجهاد عام.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">إمتى المنتج هيتوفر؟ والسعر كام؟<span class="arr">▾</span></button>
-        <div class="faq-a"><p>إحنا في مرحلة الإطلاق دلوقتي، والأسعار النهائية هتتعلن قريب جدًا. احجز مسبقًا من غير أي دفع، وهنكلمك على واتساب أول ما المنتج يبقى متاح — والحاجزين الأوائل ليهم أولوية التوصيل وأفضل سعر.</p></div>
+        <button class="faq-q"><span data-i18n="q5">السعر كام؟ وأطلب إزاي؟</span><span class="arr">▾</span></button>
+        <div class="faq-a"><p data-i18n="a5">الأسعار الرسمية: عبوة 5 لتر بـ 1,399 جنيه، وعبوة 10 لتر بـ 1,999 جنيه. المنتج متاح للطلب دلوقتي من الموقع أو على واتساب <bdi dir="ltr">01212119588</bdi> — والدفع عند الاستلام أو تحويل محفظة على <bdi dir="ltr">01554226944</bdi>، والشحن لكل محافظات مصر.</p></div>
       </div>
       <div class="faq-item reveal">
-        <button class="faq-q">الدفع والشحن هيكونوا إزاي؟<span class="arr">▾</span></button>
-        <div class="faq-a"><p>الدفع عند الاستلام متاح من أول يوم، والشحن هيوصل لكل محافظات مصر. وقريبًا هيتفعّل الدفع أونلاين بالكارت والمحافظ الإلكترونية لراحتك.</p></div>
+        <button class="faq-q"><span data-i18n="q6">الدفع والشحن هيكونوا إزاي؟</span><span class="arr">▾</span></button>
+        <div class="faq-a"><p data-i18n="a6">الدفع عند الاستلام متاح، أو تحويل محفظة على <bdi dir="ltr">01554226944</bdi>، والشحن بيوصل لكل محافظات مصر. والدفع أونلاين بالكارت بيتم تفعيله حاليًا.</p></div>
       </div>
     </div>
   </div>
@@ -436,27 +447,27 @@ footer a:hover{color:var(--aqua)}
 <!-- ===== FOOTER ===== -->
 <footer>
   <div class="container">
-    <div class="disclaimer">⚠️ تنبيه مهم: Ahmoza Oxygen منتج ترفيهي رياضي — ليس دواءً وليس بديلًا عن الأكسجين الطبي، ولا يُستخدم لعلاج أي حالة مرضية. لو بتعاني من أي مشكلة صحية، استشير طبيبك أولًا.</div>
+    <div class="disclaimer" data-i18n="disclaimer">⚠️ تنبيه مهم: Ahmoza Oxygen منتج ترفيهي رياضي — ليس دواءً وليس بديلًا عن الأكسجين الطبي، ولا يُستخدم لعلاج أي حالة مرضية. لو بتعاني من أي مشكلة صحية، استشير طبيبك أولًا.</div>
     <div class="foot-grid">
       <div>
         <a class="logo" href="#top" style="margin-bottom:1rem"><span class="o2">O₂</span><span>Ahmoza Oxygen<small>PURE OXYGEN · EGYPT</small></span></a>
-        <p>أول علامة مصرية للأكسجين المعلّب المحمول للرياضيين — نَفَس نقي يساعدك تكمل وتستشفي أسرع، في الجيم وبره الجيم.</p>
+        <p data-i18n="footAbout">أول علامة مصرية للأكسجين المعلّب المحمول للرياضيين — نَفَس نقي يساعدك تكمل وتستشفي أسرع، في الجيم وبره الجيم.</p>
       </div>
       <div>
-        <h4>روابط سريعة</h4>
+        <h4 data-i18n="footLinksTitle">روابط سريعة</h4>
         <ul class="foot-links">
-          <li><a href="#benefits">الفوائد</a></li>
-          <li><a href="#products">المنتجات</a></li>
-          <li><a href="#how">طريقة الاستخدام</a></li>
-          <li><a href="#order">الحجز المسبق</a></li>
+          <li><a href="#benefits" data-i18n="navBenefits">الفوائد</a></li>
+          <li><a href="#products" data-i18n="navProducts">المنتجات</a></li>
+          <li><a href="#how" data-i18n="navHow">طريقة الاستخدام</a></li>
+          <li><a href="#order" data-i18n="navOrder">اطلب دلوقتي</a></li>
         </ul>
       </div>
       <div>
-        <h4>الدفع والتواصل</h4>
-        <p>💵 الدفع عند الاستلام<br>📱 تحويل محفظة: <bdi dir="ltr">01554226944</bdi><br>💳 الدفع بالكارت والمحفظة أونلاين — قريبًا<br>💬 الطلب والحجز عبر واتساب<br>🚚 شحن لجميع المحافظات</p>
+        <h4 data-i18n="footPayTitle">الدفع والتواصل</h4>
+        <p data-i18n="footContact">💵 الدفع عند الاستلام<br>📱 تحويل محفظة: <bdi dir="ltr">01554226944</bdi><br>💳 الدفع بالكارت أونلاين — بيتم تفعيله حاليًا<br>💬 الطلب عبر واتساب: <bdi dir="ltr">01212119588</bdi><br>🚚 شحن لجميع المحافظات</p>
       </div>
     </div>
-    <div class="copyright">© 2026 Ahmoza Oxygen — جميع الحقوق محفوظة · منتج ترفيهي رياضي، ليس دواءً وليس بديلًا عن الأكسجين الطبي</div>
+    <div class="copyright" data-i18n="copyright">© 2026 Ahmoza Oxygen — جميع الحقوق محفوظة · منتج ترفيهي رياضي، ليس دواءً وليس بديلًا عن الأكسجين الطبي</div>
   </div>
 </footer>
 
@@ -495,13 +506,19 @@ document.querySelectorAll('.faq-item').forEach(item=>{
 // Product preselect -> order form
 document.querySelectorAll('[data-product]').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    document.getElementById('fProduct').value=btn.dataset.product;
+    const sel=document.getElementById('fProduct');
+    const opt=sel.querySelector('option[data-prod="'+btn.dataset.product+'"]');
+    if(opt) sel.value=opt.value;
     document.getElementById('order').scrollIntoView({behavior:'smooth'});
   });
 });
 
 // Order form -> WhatsApp
 const WHATSAPP_NUMBER='201212119588';
+const WA_MSG={
+  ar:{head:'طلب جديد — Ahmoza Oxygen 🫧',name:'الاسم',phone:'الموبايل',product:'المنتج',qty:'الكمية',notes:'ملاحظات',foot:'في انتظار تأكيد الطلب، شكرًا!'},
+  en:{head:'New order — Ahmoza Oxygen 🫧',name:'Name',phone:'Phone',product:'Product',qty:'Quantity',notes:'Notes',foot:'Waiting for order confirmation, thank you!'}
+};
 document.getElementById('orderForm').addEventListener('submit',e=>{
   e.preventDefault();
   const name=document.getElementById('fName').value.trim();
@@ -509,17 +526,177 @@ document.getElementById('orderForm').addEventListener('submit',e=>{
   const product=document.getElementById('fProduct').value;
   const qty=document.getElementById('fQty').value;
   const notes=document.getElementById('fNotes').value.trim();
-  let msg='طلب حجز مسبق — Ahmoza Oxygen 🫧\n';
+  const w=WA_MSG[curLang]||WA_MSG.ar;
+  let msg=w.head+'\n';
   msg+='------------------------\n';
-  msg+='الاسم: '+name+'\n';
-  msg+='الموبايل: '+phone+'\n';
-  msg+='المنتج: '+product+'\n';
-  msg+='الكمية: '+qty+'\n';
-  if(notes) msg+='ملاحظات: '+notes+'\n';
+  msg+=w.name+': '+name+'\n';
+  msg+=w.phone+': '+phone+'\n';
+  msg+=w.product+': '+product+'\n';
+  msg+=w.qty+': '+qty+'\n';
+  if(notes) msg+=w.notes+': '+notes+'\n';
   msg+='------------------------\n';
-  msg+='في انتظار تأكيد الحجز، شكرًا!';
+  msg+=w.foot;
   window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank');
 });
+</script>
+<script>
+// ===== i18n: Arabic (default, RTL) / English (LTR) =====
+let curLang='ar';
+const PRODUCT_NAMES={
+  p5:{ar:'عبوة Ahmoza Oxygen — 5 لتر',en:'Ahmoza Oxygen Can — 5L'},
+  p10:{ar:'عبوة Ahmoza Oxygen — 10 لتر',en:'Ahmoza Oxygen Can — 10L'}
+};
+const I18N={
+ar:{
+  title:'Ahmoza Oxygen | أكسجين معلّب للرياضيين — اطلب دلوقتي',
+  metaDesc:'Ahmoza Oxygen — عبوات أكسجين نقي محمولة للرياضيين وروّاد الجيم في مصر. استشفاء أسرع وطاقة وتركيز أثناء وبعد التمرين. اطلب دلوقتي — الدفع عند الاستلام أو تحويل محفظة.',
+  ribbon:'🎉 الموقع مفتوح للطلبات دلوقتي — الدفع عند الاستلام أو تحويل محفظة',
+  navBenefits:'الفوائد',navProducts:'المنتجات',navHow:'طريقة الاستخدام',navFaq:'الأسئلة الشائعة',navOrder:'اطلب دلوقتي',
+  heroTitle:'اتنفّس صح…<br><span class="grad-text">وكمّل تمرينك بقوة</span> 💪',
+  heroLead:'Ahmoza Oxygen عبوات أكسجين نقي محمولة معمولة مخصوص للرياضيين وروّاد الجيم: شفطات سريعة أثناء وبعد التمرين تساعدك على الاستشفاء أسرع، وترجعلك طاقتك وتركيزك… من غير ما توقف تمرينك.',
+  heroCta1:'اطلب عبوتك دلوقتي ←',heroCta2:'شوف المنتجات',
+  chip1:'🇪🇬 متاح دلوقتي في <b>مصر</b>',chip2:'🎈 خفيفة وتتاخد في <b>أي مكان</b>',chip3:'✅ الدفع <b>عند الاستلام</b>',
+  fc1:'+200 شفطة<small>في العبوة الكبيرة 10 لتر</small>',fc2:'ماسك مدمج<small>جاهزة للاستخدام فورًا</small>',
+  altHero:'عبوة Ahmoza Oxygen في الجيم',
+  stat1:'حجمين: 5 و 10 لتر',stat2:'شفطة في عبوة 10 لتر',stat3:'شفطة في عبوة 5 لتر',stat4:'سكر · كافيين · سعرات',
+  benTag:'ليه Ahmoza Oxygen؟',benTitle:'نَفَس واحد… فرق كبير في <span class="grad-text">تمرينك</span>',
+  benIntro:'الأكسجين هو وقود عضلاتك. وكل ما التمرين شدّ، جسمك احتاج أكسجين أكتر. Ahmoza بيوصّلك دفعة أكسجين نقي في ثواني، في عز التمرين أو بعده على طول.',
+  ben1t:'استشفاء أسرع',ben1p:'بعد التمرين الشديد عضلاتك بتكون عطشانة أكسجين. شفطات سريعة بعد التمرين بتساعد جسمك يرجع لطبيعته أسرع وتقلل إحساس الإجهاد.',
+  ben2t:'طاقة ونشاط فوري',ben2p:'دفعة أكسجين نقي بين الجولات أو قبل التمرين بتديك إحساس بالانتعاش والنشاط، من غير كافيين ولا سكر ولا منبهات.',
+  ben3t:'تركيز أعلى',ben3p:'مخك بيستهلك جزء كبير من أكسجين جسمك. تنفس أعمق يعني حضور ذهني وتركيز أفضل في كل عدة وكل جولة.',
+  ben4t:'خفيفة وفي جيبك',ben4p:'عبوة ألومنيوم خفيفة بماسك مدمج، تتحط في شنطة الجيم أو العربية وتتاخد معاك في أي تمرينة أو خروجة رياضية.',
+  altAthlete:'رياضي يستخدم Ahmoza Oxygen بعد التمرين',
+  lifeTitle:'اتعمل عشان اللي <span class="grad-text">بيتمرن بجد</span>',
+  lifeP:'سواء بتلعب حديد، كروس فيت، جري، أو أي رياضة بتقطع النَفَس… Ahmoza Oxygen هيكون صاحبك اللي بيرجعلك نَفَسك بين الجولات وبعد التمرينة.',
+  check1:'ماسك مدمج في العبوة — افتح واستخدم على طول',check2:'من غير وصفة طبية — منتج رياضي ترفيهي',check3:'من غير سكر أو كافيين أو أي منبهات',check4:'مناسبة للجيم والسفر والأماكن العالية',
+  prodTag:'المنتجات',prodTitle:'اختار الحجم اللي <span class="grad-text">يناسب تمرينك</span>',
+  prodIntro:'الأسعار الرسمية: عبوة 5 لتر بـ 1,399 جنيه، وعبوة 10 لتر بـ 1,999 جنيه. اطلب دلوقتي — الدفع عند الاستلام أو تحويل محفظة، والشحن لكل المحافظات.',
+  alt5:'عبوة Ahmoza Oxygen حجم 5 لتر',p5sub:'العبوة العملية — 5 لتر',
+  p5f1:'حتى 100 شفطة أكسجين نقي',featMask:'ماسك استنشاق مدمج جاهز للاستخدام',p5f3:'خفيفة ومثالية لشنطة الجيم اليومية',p5f4:'مناسبة للتجربة الأولى والاستخدام الشخصي',
+  p5price:'1,399 جنيه',p5note:'الدفع عند الاستلام أو تحويل محفظة',orderBtn:'اطلب دلوقتي',
+  alt10:'عبوة Ahmoza Oxygen حجم 10 لتر',p10sub:'العبوة الكبيرة — 10 لتر · الأكثر قيمة',
+  p10f1:'حتى 200 شفطة أكسجين نقي',p10f3:'تكفيك فترة أطول — للتمرينات الشديدة والمكثفة',p10f4:'أفضل اختيار للرياضيين المنتظمين والمدربين',
+  p10price:'1,999 جنيه',p10note:'أقل من نصف سعر المنافس في مصر — المنافس المستورد بيتباع بـ 4,840 جنيه',
+  howTag:'طريقة الاستخدام',howTitle:'أربع خطوات… <span class="grad-text">في ثواني</span>',
+  step1t:'افتح الغطاء',step1p:'شيل غطاء الأمان وحضّر الماسك المدمج في أعلى العبوة.',
+  step2t:'حط الماسك',step2p:'قرّب الماسك من الأنف والفم بحيث يغطيهم بشكل مريح.',
+  step3t:'دوس واستنشق',step3p:'دوس على الزرار واستنشق بعمق لمدة ثانية أو اتنين في كل شفطة.',
+  step4t:'كرر حسب الحاجة',step4p:'خد من 3 لـ 5 شفطات بين الجولات أو بعد التمرين، وكرر وقت ما تحتاج.',
+  payTitle:'الدفع عند الاستلام… وراحتك أولًا 🤝',
+  payP:'الدفع عند الاستلام، أو تحويل محفظة على <bdi dir="ltr">01554226944</bdi> — والدفع بالكارت أونلاين بيتم تفعيله حاليًا.',
+  payI1:'💵 الدفع عند الاستلام',payI2:'📱 تحويل محفظة: <bdi dir="ltr">01554226944</bdi>',payI3:'💳 الدفع بالكارت أونلاين — بيتم تفعيله حاليًا',payI4:'🚚 شحن لكل المحافظات',
+  orderTitle:'📋 اطلب عبوتك',
+  orderSub:'سيب بياناتك وهنأكد طلبك معاك على واتساب — الدفع عند الاستلام أو تحويل محفظة، وطلبك هيوصلنا فورًا.',
+  lblName:'الاسم بالكامل *',phName:'مثال: أحمد محمد',lblPhone:'رقم الموبايل (واتساب) *',lblProduct:'المنتج *',
+  opt5:'عبوة 5 لتر (حتى 100 شفطة) — 1,399 جنيه',opt10:'عبوة 10 لتر (حتى 200 شفطة) — 1,999 جنيه',
+  lblQty:'الكمية *',lblNotes:'المحافظة / ملاحظات (اختياري)',phNotes:'مثال: القاهرة — مدينة نصر',
+  submitBtn:'تأكيد الطلب عبر واتساب 💬',
+  formNote:'بالضغط على تأكيد الطلب هيتفتح واتساب وطلبك جاهز للإرسال — والدفع عند الاستلام أو تحويل محفظة.',
+  faqTag:'الأسئلة الشائعة',faqTitle:'كل اللي محتاج <span class="grad-text">تعرفه</span>',
+  q1:'إيه هو الأكسجين المعلّب بالظبط؟',
+  a1:'عبوة ألومنيوم خفيفة فيها أكسجين نقي مضغوط، بماسك استنشاق مدمج. بتديك شفطات سريعة من الأكسجين وقت ما تحتاجها — أثناء التمرين أو بعده — وهي فكرة منتشرة عالميًا بين الرياضيين ومتسلقي الجبال.',
+  q2:'هل المنتج ده دواء أو بديل عن الأكسجين الطبي؟',
+  a2:'لأ، بشكل قاطع: Ahmoza Oxygen منتج ترفيهي رياضي — ليس دواءً وليس بديلًا عن الأكسجين الطبي، ومش مخصص لعلاج أي حالة مرضية. لو عندك مشكلة صحية أو تنفسية، استشير دكتورك وخليك على علاجك الموصوف.',
+  q3:'العبوة بتكفي قد إيه؟',
+  a3:'عبوة 5 لتر بتدي حتى 100 شفطة، وعبوة 10 لتر حتى 200 شفطة (الشفطة من ثانية لاتنين). العدد الفعلي بيختلف حسب طريقة استخدامك وعدد الشفطات في كل مرة.',
+  q4:'أستخدمه إمتى بالظبط؟',
+  a4:'قبل التمرين لدفعة نشاط، بين الجولات لما النَفَس يقطع، وبعد التمرين للمساعدة على الاستشفاء. وكمان مفيد في السفر والأماكن العالية والأيام اللي فيها إجهاد عام.',
+  q5:'السعر كام؟ وأطلب إزاي؟',
+  a5:'الأسعار الرسمية: عبوة 5 لتر بـ 1,399 جنيه، وعبوة 10 لتر بـ 1,999 جنيه. المنتج متاح للطلب دلوقتي من الموقع أو على واتساب <bdi dir="ltr">01212119588</bdi> — والدفع عند الاستلام أو تحويل محفظة على <bdi dir="ltr">01554226944</bdi>، والشحن لكل محافظات مصر.',
+  q6:'الدفع والشحن هيكونوا إزاي؟',
+  a6:'الدفع عند الاستلام متاح، أو تحويل محفظة على <bdi dir="ltr">01554226944</bdi>، والشحن بيوصل لكل محافظات مصر. والدفع أونلاين بالكارت بيتم تفعيله حاليًا.',
+  disclaimer:'⚠️ تنبيه مهم: Ahmoza Oxygen منتج ترفيهي رياضي — ليس دواءً وليس بديلًا عن الأكسجين الطبي، ولا يُستخدم لعلاج أي حالة مرضية. لو بتعاني من أي مشكلة صحية، استشير طبيبك أولًا.',
+  footAbout:'أول علامة مصرية للأكسجين المعلّب المحمول للرياضيين — نَفَس نقي يساعدك تكمل وتستشفي أسرع، في الجيم وبره الجيم.',
+  footLinksTitle:'روابط سريعة',footPayTitle:'الدفع والتواصل',
+  footContact:'💵 الدفع عند الاستلام<br>📱 تحويل محفظة: <bdi dir="ltr">01554226944</bdi><br>💳 الدفع بالكارت أونلاين — بيتم تفعيله حاليًا<br>💬 الطلب عبر واتساب: <bdi dir="ltr">01212119588</bdi><br>🚚 شحن لجميع المحافظات',
+  copyright:'© 2026 Ahmoza Oxygen — جميع الحقوق محفوظة · منتج ترفيهي رياضي، ليس دواءً وليس بديلًا عن الأكسجين الطبي'
+},
+en:{
+  title:'Ahmoza Oxygen | Canned Oxygen for Athletes — Order Now',
+  metaDesc:'Ahmoza Oxygen — portable pure oxygen cans for athletes and gym-goers in Egypt. Faster recovery, energy and focus during and after your workout. Order now — cash on delivery or wallet transfer.',
+  ribbon:'🎉 Now open for orders — cash on delivery or wallet transfer',
+  navBenefits:'Benefits',navProducts:'Products',navHow:'How to Use',navFaq:'FAQ',navOrder:'Order Now',
+  heroTitle:'Breathe right…<br><span class="grad-text">and finish your workout strong</span> 💪',
+  heroLead:'Ahmoza Oxygen portable pure oxygen cans made especially for athletes and gym-goers: quick puffs during and after your workout help you recover faster and bring back your energy and focus… without stopping your session.',
+  heroCta1:'Order Your Can Now →',heroCta2:'See Products',
+  chip1:'🇪🇬 Now available in <b>Egypt</b>',chip2:'🎈 Lightweight — take it <b>anywhere</b>',chip3:'✅ <b>Cash on delivery</b> available',
+  fc1:'+200 puffs<small>in the large 10L can</small>',fc2:'Built-in mask<small>ready to use instantly</small>',
+  altHero:'Ahmoza Oxygen can at the gym',
+  stat1:'Two sizes: 5L & 10L',stat2:'puffs in the 10L can',stat3:'puffs in the 5L can',stat4:'Sugar · Caffeine · Calories',
+  benTag:'Why Ahmoza Oxygen?',benTitle:'One breath… a big difference in <span class="grad-text">your workout</span>',
+  benIntro:"Oxygen is your muscles' fuel. The harder the workout, the more oxygen your body needs. Ahmoza delivers a boost of pure oxygen in seconds — right in the middle of your workout or straight after it.",
+  ben1t:'Faster Recovery',ben1p:'After an intense workout your muscles are thirsty for oxygen. Quick puffs after training help your body bounce back faster and reduce the feeling of fatigue.',
+  ben2t:'Instant Energy & Freshness',ben2p:'A boost of pure oxygen between sets or before your workout gives you a feeling of freshness and energy — with no caffeine, sugar or stimulants.',
+  ben3t:'Sharper Focus',ben3p:"Your brain consumes a large share of your body's oxygen. Deeper breathing means better mental presence and focus in every rep and every set.",
+  ben4t:'Light & Pocket-Friendly',ben4p:'A lightweight aluminium can with a built-in mask — keep it in your gym bag or car and take it to any workout or sports outing.',
+  altAthlete:'Athlete using Ahmoza Oxygen after a workout',
+  lifeTitle:'Made for those who <span class="grad-text">train hard</span>',
+  lifeP:"Whether you lift weights, do CrossFit, run, or play any sport that takes your breath away… Ahmoza Oxygen will be the partner that brings your breath back between sets and after your workout.",
+  check1:'Built-in mask — just open and use',check2:'No prescription needed — a sports recreational product',check3:'No sugar, caffeine or stimulants',check4:'Great for the gym, travel and high altitudes',
+  prodTag:'Products',prodTitle:'Choose the size that <span class="grad-text">fits your workout</span>',
+  prodIntro:'Official prices: the 5L can is EGP 1,399 and the 10L can is EGP 1,999. Order now — cash on delivery or wallet transfer, with delivery to all governorates.',
+  alt5:'Ahmoza Oxygen 5L can',p5sub:'The everyday can — 5L',
+  p5f1:'Up to 100 puffs of pure oxygen',featMask:'Built-in inhaler mask, ready to use',p5f3:'Lightweight — perfect for your daily gym bag',p5f4:'Ideal for first-timers and personal use',
+  p5price:'EGP 1,399',p5note:'Cash on delivery or wallet transfer',orderBtn:'Order Now',
+  alt10:'Ahmoza Oxygen 10L can',p10sub:'The large can — 10L · best value',
+  p10f1:'Up to 200 puffs of pure oxygen',p10f3:'Lasts longer — for hard, intense workouts',p10f4:'The best choice for regular athletes and trainers',
+  p10price:'EGP 1,999',p10note:"Less than half the competitor's price in Egypt — the imported competitor sells for EGP 4,840",
+  howTag:'How to Use',howTitle:'Four steps… <span class="grad-text">in seconds</span>',
+  step1t:'Open the Cap',step1p:'Remove the safety cap and get the built-in mask on top of the can ready.',
+  step2t:'Place the Mask',step2p:'Bring the mask close to your nose and mouth so it covers them comfortably.',
+  step3t:'Press & Inhale',step3p:'Press the button and inhale deeply for a second or two with each puff.',
+  step4t:'Repeat as Needed',step4p:'Take 3 to 5 puffs between sets or after your workout, and repeat whenever you need.',
+  payTitle:'Cash on delivery… your comfort comes first 🤝',
+  payP:'Pay cash on delivery, or wallet transfer to <bdi dir="ltr">01554226944</bdi> — online card payment is being activated now.',
+  payI1:'💵 Cash on delivery',payI2:'📱 Wallet transfer: <bdi dir="ltr">01554226944</bdi>',payI3:'💳 Online card payment — being activated now',payI4:'🚚 Delivery to all governorates',
+  orderTitle:'📋 Order Your Can',
+  orderSub:"Leave your details and we'll confirm your order with you on WhatsApp — pay cash on delivery or by wallet transfer; your order reaches us instantly.",
+  lblName:'Full name *',phName:'e.g. Ahmed Mohamed',lblPhone:'Mobile number (WhatsApp) *',lblProduct:'Product *',
+  opt5:'5L can (up to 100 puffs) — EGP 1,399',opt10:'10L can (up to 200 puffs) — EGP 1,999',
+  lblQty:'Quantity *',lblNotes:'Governorate / notes (optional)',phNotes:'e.g. Cairo — Nasr City',
+  submitBtn:'Confirm Order via WhatsApp 💬',
+  formNote:'Tapping confirm opens WhatsApp with your order ready to send — pay cash on delivery or by wallet transfer.',
+  faqTag:'FAQ',faqTitle:'Everything you need <span class="grad-text">to know</span>',
+  q1:'What exactly is canned oxygen?',
+  a1:'A lightweight aluminium can filled with compressed pure oxygen, with a built-in inhaler mask. It gives you quick puffs of oxygen whenever you need them — during or after your workout — an idea popular worldwide among athletes and mountain climbers.',
+  q2:'Is this a medicine or a substitute for medical oxygen?',
+  a2:'No, absolutely not: Ahmoza Oxygen is a sports recreational product — not a medicine and not a substitute for medical oxygen, and it is not intended to treat any medical condition. If you have a health or breathing problem, consult your doctor and stick to your prescribed treatment.',
+  q3:'How long does a can last?',
+  a3:'The 5L can gives up to 100 puffs and the 10L can up to 200 puffs (each puff is one to two seconds). The actual number varies with how you use it and how many puffs you take each time.',
+  q4:'When exactly should I use it?',
+  a4:"Before your workout for an energy boost, between sets when you're out of breath, and after training to help recovery. It's also useful for travel, high altitudes and days of general fatigue.",
+  q5:'What are the prices? And how do I order?',
+  a5:'Official prices: the 5L can is EGP 1,399 and the 10L can is EGP 1,999. The product is available to order now from the website or on WhatsApp <bdi dir="ltr">01212119588</bdi> — pay cash on delivery or by wallet transfer to <bdi dir="ltr">01554226944</bdi>, with delivery to all Egyptian governorates.',
+  q6:'How do payment and delivery work?',
+  a6:'Cash on delivery is available, or wallet transfer to <bdi dir="ltr">01554226944</bdi>, and delivery reaches all Egyptian governorates. Online card payment is being activated now.',
+  disclaimer:'⚠️ Important notice: Ahmoza Oxygen is a sports recreational product — not a medicine and not a substitute for medical oxygen, and it must not be used to treat any medical condition. If you suffer from any health problem, consult your doctor first.',
+  footAbout:"Egypt's first brand of portable canned oxygen for athletes — pure breaths that help you keep going and recover faster, in the gym and beyond.",
+  footLinksTitle:'Quick Links',footPayTitle:'Payment & Contact',
+  footContact:'💵 Cash on delivery<br>📱 Wallet transfer: <bdi dir="ltr">01554226944</bdi><br>💳 Online card payment — being activated now<br>💬 Orders via WhatsApp: <bdi dir="ltr">01212119588</bdi><br>🚚 Delivery to all governorates',
+  copyright:'© 2026 Ahmoza Oxygen — All rights reserved · A sports recreational product, not a medicine and not a substitute for medical oxygen'
+}
+};
+function setLang(lang){
+  curLang=lang;
+  const t=I18N[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+  document.title=t.title;
+  const md=document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute('content',t.metaDesc);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(t[k]!==undefined)el.innerHTML=t[k];});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.getAttribute('data-i18n-ph');if(t[k]!==undefined)el.placeholder=t[k];});
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{const k=el.getAttribute('data-i18n-alt');if(t[k]!==undefined)el.alt=t[k];});
+  document.querySelectorAll('#fProduct option').forEach(opt=>{const pk=opt.getAttribute('data-prod');if(pk&&PRODUCT_NAMES[pk])opt.value=PRODUCT_NAMES[pk][lang];});
+  document.getElementById('langBtnAr').classList.toggle('on',lang==='ar');
+  document.getElementById('langBtnEn').classList.toggle('on',lang==='en');
+  try{localStorage.setItem('ahmoza-lang',lang);}catch(e){}
+}
+document.getElementById('langBtnAr').addEventListener('click',()=>setLang('ar'));
+document.getElementById('langBtnEn').addEventListener('click',()=>setLang('en'));
+let savedLang='ar';
+try{savedLang=localStorage.getItem('ahmoza-lang')||'ar';}catch(e){}
+if(savedLang==='en') setLang('en');
 </script>
 </body>
 </html>
