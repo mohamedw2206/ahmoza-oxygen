@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmoza Oxygen — Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <div class="container">
+    <div class="page-head"><h1 data-i18n="admin_title"></h1></div>
+    <section class="block" style="padding-top:1.4rem">
+      <!-- Login -->
+      <div id="loginBox" style="max-width:420px;margin-inline:auto">
+        <div class="panel">
+          <div class="alert" id="loginAlert"></div>
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="passInput" data-i18n="admin_pass"></label>
+              <input id="passInput" type="password" dir="ltr" autocomplete="current-password">
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" data-i18n="admin_login"></button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Orders -->
+      <div id="ordersBox" style="display:none">
+        <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap">
+          <strong id="ordersCount" style="color:var(--blue-900)"></strong>
+          <span style="flex:1"></span>
+          <button class="btn btn-ghost" id="refreshBtn" type="button" data-i18n="admin_refresh"></button>
+          <button class="btn btn-ghost" id="logoutBtn" type="button" data-i18n="admin_logout"></button>
+        </div>
+        <div class="alert" id="adminAlert"></div>
+        <div class="table-wrap"><table class="admin">
+          <thead><tr>
+            <th data-i18n="th_order"></th><th data-i18n="th_date"></th><th data-i18n="th_customer"></th>
+            <th data-i18n="th_phone"></th><th data-i18n="th_items"></th><th data-i18n="th_total"></th>
+            <th data-i18n="th_pay"></th><th data-i18n="th_status"></th><th data-i18n="th_actions"></th>
+          </tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="store.js"></script>
+<script>
+  renderChrome('');
+
+  function passcode() { return sessionStorage.getItem('ahmoza_admin_pass') || ''; }
+
+  function showLogin() {
+    document.getElementById('loginBox').style.display = 'block';
+    document.getElementById('ordersBox').style.display = 'none';
+  }
+  function showOrders() {
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('ordersBox').style.display = 'block';
+  }
+  function adminError(msg) {
+    const a = document.getElementById('adminAlert');
+    a.className = 'alert alert-error';
+    a.textContent = msg || t('admin_err');
+  }
+
+  async function loadOrders() {
+    const a = document.getElementById('adminAlert');
+    a.className = 'alert';
+    try {
+      const rows = await rpc('admin_list_orders', { p_passcode: passcode() });
+      renderOrders(rows || []);
+      showOrders();
+    } catch (e) {
+      sessionStorage.removeItem('ahmoza_admin_pass');
+      showLogin();
+      const la = document.getElementById('loginAlert');
+      la.className = 'alert alert-error';
+      la.textContent = t('admin_wrong');
+    }
+  }
+
+  function renderOrders(rows) {
+    document.getElementById('ordersCount').textContent = rows.length + ' ' + t('admin_orders');
+    const body = document.getElementById('ordersBody');
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="9" class="empty-note">' + t('admin_no_orders') + '</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(o => {
+      const items = (o.items || []).map(it =>
+        (LANG === 'ar' ? (it.name_ar || it.id) : (it.name_en || it.id)) + ' ×' + it.qty
+      ).join('<br>');
+      const date = new Date(o.created_at).toLocaleString(LANG === 'ar' ? 'ar-EG' : 'en-GB');
+      const opts = STATUSES.map(s =>
+        '<option value="' + s + '"' + (s === o.status ? ' selected' : '') + '>' + t(STATUS_KEY[s]) + '</option>'
+      ).join('');
+      const cust = o.customer_name + '<br><span class="items-cell">' + (o.governorate || '') + (o.address ? ' — ' + o.address : '') + '</span>' +
+        (o.notes ? '<br><span class="items-cell">📝 ' + o.notes + '</span>' : '');
+      return '<tr>' +
+        '<td dir="ltr" style="font-weight:800">' + o.order_number + '</td>' +
+        '<td style="white-space:nowrap">' + date + '</td>' +
+        '<td>' + cust + '</td>' +
+        '<td dir="ltr">' + o.phone + '</td>' +
+        '<td class="items-cell">' + items + '</td>' +
+        '<td style="font-weight:800;white-space:nowrap">' + fmt(o.total) + ' ' + t('egp') + '</td>' +
+        '<td>' + t(PAY_LABEL[o.payment_method] || 'pay_cod') + '</td>' +
+        '<td><select data-status="' + o.order_number + '">' + opts + '</select></td>' +
+        '<td><button class="btn-danger" type="button" data-del="' + o.order_number + '">' + t('admin_delete') + '</button></td>' +
+      '</tr>';
+    }).join('');
+
+    body.querySelectorAll('[data-status]').forEach(sel => sel.addEventListener('change', async () => {
+      const num = sel.getAttribute('data-status');
+      sel.disabled = true;
+      try {
+        await rpc('admin_update_status', { p_passcode: passcode(), p_order_number: num, p_status: sel.value });
+      } catch (e) { adminError(); loadOrders(); }
+      sel.disabled = false;
+    }));
+    body.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', async () => {
+      const num = btn.getAttribute('data-del');
+      if (!confirm(t('admin_confirm_delete').replace('{n}', num))) return;
+      btn.disabled = true;
+      try {
+        await rpc('admin_delete_order', { p_passcode: passcode(), p_order_number: num });
+        loadOrders();
+      } catch (e) { adminError(); btn.disabled = false; }
+    }));
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const val = document.getElementById('passInput').value;
+    sessionStorage.setItem('ahmoza_admin_pass', val);
+    document.getElementById('loginAlert').className = 'alert';
+    await loadOrders();
+  });
+  document.getElementById('refreshBtn').addEventListener('click', loadOrders);
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    sessionStorage.removeItem('ahmoza_admin_pass');
+    showLogin();
+  });
+  document.addEventListener('langchange', () => { if (passcode()) loadOrders(); });
+
+  if (passcode()) loadOrders(); else showLogin();
+</script>
+</body>
+</html>

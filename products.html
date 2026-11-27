@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmoza Oxygen | المنتجات — Products</title>
+<meta name="description" content="عبوات أكسجين Ahmoza — 5 لتر بـ 1,399 جنيه و10 لتر بـ 1,999 جنيه. ماسك مدمج، دفع عند الاستلام.">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <div class="container">
+    <div class="page-head">
+      <h1 data-i18n="products_title"></h1>
+      <p data-i18n="products_sub"></p>
+    </div>
+    <section class="block" style="padding-top:1.6rem">
+      <div class="grid grid-2" id="productsGrid" style="max-width:880px;margin-inline:auto"></div>
+    </section>
+    <section class="block" style="padding-top:0">
+      <div style="max-width:820px;margin-inline:auto">
+        <div class="faq-item"><h3 data-i18n="faq3q"></h3><p data-i18n="faq3a"></p></div>
+        <div class="faq-item"><h3 data-i18n="faq2q"></h3><p data-i18n="faq2a"></p></div>
+        <div class="faq-item"><h3 data-i18n="faq4q"></h3><p data-i18n="faq4a"></p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="images-products.js"></script>
+<script src="store.js"></script>
+<script>
+  renderChrome('products');
+  function renderProducts() {
+    document.getElementById('productsGrid').innerHTML =
+      productCardHTML(PRODUCTS['5l'], true) + productCardHTML(PRODUCTS['10l'], true);
+    applyI18n();
+    bindProductCards();
+  }
+  renderProducts();
+  document.addEventListener('langchange', renderProducts);
+</script>
+</body>
+</html>

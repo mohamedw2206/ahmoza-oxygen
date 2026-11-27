@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmoza Oxygen | سلة الشراء — Cart</title>
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <div class="container">
+    <div class="page-head"><h1 data-i18n="cart_title"></h1></div>
+    <section class="block" style="padding-top:1.6rem">
+      <div id="cartRoot"></div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="images-products.js"></script>
+<script src="store.js"></script>
+<script>
+  renderChrome('cart');
+
+  function renderCart() {
+    const root = document.getElementById('cartRoot');
+    const cart = getCart();
+    const ids = Object.keys(cart).filter(id => PRODUCTS[id] && cart[id] > 0);
+    if (!ids.length) {
+      root.innerHTML = '<div class="panel empty-note"><div style="font-size:3rem">🛒</div>' +
+        '<p>' + t('cart_empty') + '</p>' +
+        '<a class="btn btn-primary" href="products.html" style="margin-top:1rem">' + t('cart_empty_cta') + '</a></div>';
+      return;
+    }
+    const subtotal = cartSubtotal();
+    const fee = deliveryFee(subtotal);
+    const lines = ids.map(id => {
+      const p = PRODUCTS[id], q = cart[id];
+      return '<div class="cart-line">' +
+        '<img src="' + p.img() + '" alt="' + p.name[LANG] + '">' +
+        '<div><h3>' + p.name[LANG] + '</h3>' +
+          '<div class="unit">' + t('unit_price') + ': ' + fmt(p.price) + ' ' + t('egp') + '</div>' +
+          '<div class="qty-row"><span class="qty-ctrl">' +
+            '<button type="button" data-minus="' + id + '">−</button>' +
+            '<input type="number" min="0" max="50" value="' + q + '" data-qty="' + id + '">' +
+            '<button type="button" data-plus="' + id + '">+</button></span>' +
+          '<button class="remove-link" type="button" data-remove="' + id + '">' + t('remove') + '</button></div>' +
+        '</div>' +
+        '<div class="line-total">' + fmt(p.price * q) + ' ' + t('egp') + '</div>' +
+      '</div>';
+    }).join('');
+    const hint = fee > 0
+      ? '<div class="summary-row"><span>' + t('free_delivery_hint').replace('{n}', fmt(FREE_DELIVERY_FROM - subtotal)) + '</span></div>'
+      : '';
+    root.innerHTML =
+      '<div class="two-col">' +
+        '<div class="panel">' + lines + '</div>' +
+        '<div class="panel"><h2 style="font-weight:900;color:var(--blue-900);margin-bottom:.8rem">' + t('order_summary') + '</h2>' +
+          '<div class="summary-row"><span>' + t('subtotal') + '</span><span>' + fmt(subtotal) + ' ' + t('egp') + '</span></div>' +
+          '<div class="summary-row"><span>' + t('delivery') + '</span><span>' + (fee === 0 ? '<span class="free">' + t('free') + '</span>' : fmt(fee) + ' ' + t('egp')) + '</span></div>' +
+          hint +
+          '<div class="summary-row total"><span>' + t('total') + '</span><span>' + fmt(subtotal + fee) + ' ' + t('egp') + '</span></div>' +
+          '<a class="btn btn-primary btn-block" href="checkout.html" style="margin-top:1rem">' + t('checkout') + '</a>' +
+          '<a class="btn btn-ghost btn-block" href="products.html" style="margin-top:.6rem">' + t('continue_shopping') + '</a>' +
+        '</div>' +
+      '</div>';
+
+    root.querySelectorAll('[data-plus]').forEach(b => b.addEventListener('click', () => { const id = b.getAttribute('data-plus'); setQty(id, (getCart()[id] || 0) + 1); }));
+    root.querySelectorAll('[data-minus]').forEach(b => b.addEventListener('click', () => { const id = b.getAttribute('data-minus'); setQty(id, (getCart()[id] || 0) - 1); }));
+    root.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => setQty(b.getAttribute('data-remove'), 0)));
+    root.querySelectorAll('[data-qty]').forEach(inp => inp.addEventListener('change', () => {
+      const v = parseInt(inp.value);
+      setQty(inp.getAttribute('data-qty'), isNaN(v) ? 0 : v);
+    }));
+  }
+  renderCart();
+  document.addEventListener('cartchange', renderCart);
+  document.addEventListener('langchange', renderCart);
+</script>
+</body>
+</html>

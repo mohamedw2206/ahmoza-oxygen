@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmoza Oxygen | إتمام الشراء — Checkout</title>
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <div class="container">
+    <div class="page-head">
+      <h1 data-i18n="co_title"></h1>
+      <p data-i18n="co_sub"></p>
+    </div>
+    <section class="block" style="padding-top:1.6rem">
+      <div class="alert" id="formAlert"></div>
+      <form id="checkoutForm" novalidate>
+        <div class="two-col">
+          <div class="panel">
+            <div class="field">
+              <label for="fName" data-i18n="f_name"></label>
+              <input id="fName" type="text" autocomplete="name" data-i18n-ph="ph_name">
+            </div>
+            <div class="field">
+              <label for="fPhone" data-i18n="f_phone"></label>
+              <input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" style="text-align:end" data-i18n-ph="ph_phone">
+            </div>
+            <div class="field">
+              <label for="fGov" data-i18n="f_gov"></label>
+              <select id="fGov"></select>
+            </div>
+            <div class="field">
+              <label for="fAddress" data-i18n="f_address"></label>
+              <textarea id="fAddress" rows="3" data-i18n-ph="ph_address"></textarea>
+            </div>
+            <div class="field">
+              <label for="fNotes" data-i18n="f_notes"></label>
+              <textarea id="fNotes" rows="2" data-i18n-ph="ph_notes"></textarea>
+            </div>
+
+            <h2 style="font-weight:900;color:var(--blue-900);margin:1.4rem 0 .8rem" data-i18n="pay_title"></h2>
+
+            <label class="pay-option">
+              <input type="radio" name="pay" value="cod" checked>
+              <span><span class="t" data-i18n="pay_cod"></span><br><span class="d" data-i18n="pay_cod_d"></span></span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="pay" value="wallet">
+              <span><span class="t" data-i18n="pay_wallet"></span><br><span class="d" data-i18n="pay_wallet_d"></span><br>
+              <span class="wallet-num" id="walletNum"></span></span>
+            </label>
+            <label class="pay-option disabled">
+              <input type="radio" name="pay" value="card" disabled>
+              <span><span class="t" data-i18n="pay_card"></span><span class="pay-tag" data-i18n="activating"></span><br><span class="d" data-i18n="pay_card_d"></span></span>
+            </label>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-weight:900;color:var(--blue-900);margin-bottom:.8rem" data-i18n="order_summary"></h2>
+            <div id="summaryLines"></div>
+            <div id="summaryTotals"></div>
+            <button class="btn btn-primary btn-block" type="submit" id="submitBtn" style="margin-top:1.1rem" data-i18n="place_order"></button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="images-products.js"></script>
+<script src="store.js"></script>
+<script>
+  renderChrome('cart');
+  document.getElementById('walletNum').textContent = WALLET_NUMBER;
+
+  function fillGovernorates() {
+    const sel = document.getElementById('fGov');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">' + t('choose_gov') + '</option>' +
+      GOVERNORATES.map(g => '<option value="' + g[0] + '">' + (LANG === 'ar' ? g[0] : g[1]) + '</option>').join('');
+    if (current) sel.value = current;
+  }
+
+  function renderSummary() {
+    const cart = getCart();
+    const ids = Object.keys(cart).filter(id => PRODUCTS[id] && cart[id] > 0);
+    const linesEl = document.getElementById('summaryLines');
+    const totalsEl = document.getElementById('summaryTotals');
+    if (!ids.length) {
+      linesEl.innerHTML = '<p class="empty-note">' + t('cart_empty') + '</p>';
+      totalsEl.innerHTML = '';
+      document.getElementById('submitBtn').disabled = true;
+      return;
+    }
+    document.getElementById('submitBtn').disabled = false;
+    linesEl.innerHTML = ids.map(id => {
+      const p = PRODUCTS[id];
+      return '<div class="summary-row"><span>' + p.short[LANG] + ' × ' + cart[id] + '</span><span>' + fmt(p.price * cart[id]) + ' ' + t('egp') + '</span></div>';
+    }).join('');
+    const subtotal = cartSubtotal();
+    const fee = deliveryFee(subtotal);
+    totalsEl.innerHTML =
+      '<div class="summary-row"><span>' + t('subtotal') + '</span><span>' + fmt(subtotal) + ' ' + t('egp') + '</span></div>' +
+      '<div class="summary-row"><span>' + t('delivery') + '</span><span>' + (fee === 0 ? '<span class="free">' + t('free') + '</span>' : fmt(fee) + ' ' + t('egp')) + '</span></div>' +
+      '<div class="summary-row total"><span>' + t('total') + '</span><span>' + fmt(subtotal + fee) + ' ' + t('egp') + '</span></div>';
+  }
+
+  function showError(key) {
+    const a = document.getElementById('formAlert');
+    a.className = 'alert alert-error';
+    a.textContent = t(key);
+    a.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const gov = document.getElementById('fGov').value;
+    const address = document.getElementById('fAddress').value.trim();
+    const notes = document.getElementById('fNotes').value.trim();
+    const pay = document.querySelector('input[name="pay"]:checked').value;
+
+    const cart = getCart();
+    const ids = Object.keys(cart).filter(id => PRODUCTS[id] && cart[id] > 0);
+    if (!ids.length) return showError('err_empty_cart');
+    if (name.length < 3) return showError('err_name');
+    if (!/^01[0-9]{9}$/.test(phone)) return showError('err_phone');
+    if (!gov) return showError('err_gov');
+    if (address.length < 5) return showError('err_address');
+
+    const items = ids.map(id => ({ id: id, qty: cart[id] }));
+    const subtotal = cartSubtotal();
+    const fee = deliveryFee(subtotal);
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = t('placing');
+    try {
+      const orderNumber = await rpc('place_order', {
+        p_customer_name: name,
+        p_phone: phone,
+        p_governorate: gov,
+        p_address: address,
+        p_notes: notes || null,
+        p_items: items,
+        p_subtotal: subtotal,
+        p_delivery_fee: fee,
+        p_total: subtotal + fee,
+        p_payment_method: pay
+      });
+      sessionStorage.setItem('ahmoza_last_order', JSON.stringify({ number: orderNumber, phone: phone, pay: pay }));
+      localStorage.removeItem('ahmoza_cart');
+      window.location.href = 'success.html?order=' + encodeURIComponent(orderNumber);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = t('place_order');
+      showError('err_order');
+    }
+  });
+
+  fillGovernorates();
+  renderSummary();
+  document.addEventListener('langchange', () => { fillGovernorates(); renderSummary(); });
+  document.addEventListener('cartchange', renderSummary);
+</script>
+</body>
+</html>
